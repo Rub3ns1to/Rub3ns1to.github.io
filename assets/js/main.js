@@ -12,7 +12,7 @@
     activeProjectId: null,
     lastTriggerEl: null,
     githubStars: {},
-    extraRepos: []
+    syncedProjects: null
   };
 
   const ICONS = {
@@ -180,14 +180,19 @@
     }
 
     if (terminalEl) {
+      const visibleCount = getVisibleProjects().length;
       terminalEl.innerHTML = profile.terminalStats
-        .map(
-          (row) => `
+        .map((row) => {
+          let val = t(row.value);
+          if (row.key === "projects") {
+            val = state.lang === "es" ? `${visibleCount} proyectos públicos` : `${visibleCount} public projects`;
+          }
+          return `
           <div class="terminal-row">
             <span class="terminal-key">$ ${escapeHtml(row.key)}</span>
-            <span class="terminal-val">${escapeHtml(t(row.value))}</span>
-          </div>`
-        )
+            <span class="terminal-val">${escapeHtml(val)}</span>
+          </div>`;
+        })
         .join("");
     }
   }
@@ -216,6 +221,10 @@
     }
   }
 
+  function getVisibleProjects() {
+    return Array.isArray(state.syncedProjects) ? state.syncedProjects : DATA.projects;
+  }
+
   function getProjectSvg(projectId) {
     switch (projectId) {
       case "calcasa":
@@ -233,22 +242,19 @@
             <text x="367" y="74" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">±15%</text>
             <text x="367" y="90" text-anchor="middle" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9">R² 0.91</text>
           </svg>`;
-      case "technova":
+      case "better-73-9":
         return `
           <svg viewBox="0 0 420 140" fill="none" aria-hidden="true">
-            <rect x="20" y="48" width="76" height="48" rx="9" stroke="var(--border)" fill="var(--bg-soft)"/>
-            <text x="58" y="76" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="10">Nginx+RBAC</text>
-            <path d="M98 72h32" stroke="var(--accent)" stroke-width="2"/>
-            <rect x="134" y="38" width="102" height="68" rx="10" stroke="var(--border-strong)" stroke-width="1.6" fill="var(--accent-soft)"/>
-            <text x="185" y="68" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">FastAPI GW</text>
-            <text x="185" y="86" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9">PII Guardrail</text>
-            <path d="M238 56l50-16M238 72h50M238 88l50 16" stroke="var(--emerald)" stroke-width="1.6"/>
-            <rect x="292" y="26" width="106" height="26" rx="7" stroke="var(--border)" fill="var(--bg-soft)"/>
-            <text x="345" y="43" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="9.5">Qdrant RAG</text>
-            <rect x="292" y="59" width="106" height="26" rx="7" stroke="var(--border)" fill="var(--bg-soft)"/>
-            <text x="345" y="76" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="9.5">FastMCP + SQL</text>
-            <rect x="292" y="92" width="106" height="26" rx="7" stroke="var(--border)" fill="var(--bg-soft)"/>
-            <text x="345" y="109" text-anchor="middle" fill="var(--emerald)" font-family="var(--font-mono)" font-size="9.5">Langfuse+Grafana</text>
+            <rect x="24" y="30" width="156" height="86" rx="12" stroke="var(--border)" fill="var(--bg-soft)"/>
+            <path d="M44 116V78a58 46 0 0 1 116 0v38" stroke="var(--accent)" stroke-width="1.8" stroke-opacity="0.8"/>
+            <rect x="78" y="68" width="48" height="48" stroke="var(--border-strong)" stroke-width="1.4"/>
+            <circle cx="102" cy="68" r="16" stroke="var(--amber)" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <circle cx="102" cy="96" r="5" fill="var(--amber)"/>
+            <path d="M190 73h34" stroke="var(--amber)" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <rect x="232" y="34" width="164" height="78" rx="12" stroke="var(--amber)" stroke-opacity="0.55" fill="var(--amber-soft)"/>
+            <text x="314" y="64" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="13" font-weight="700">TARGET &gt; 73-9</text>
+            <text x="314" y="83" text-anchor="middle" fill="var(--amber)" font-family="var(--font-mono)" font-size="9.5">GMM · GBoost · 5K MC</text>
+            <text x="314" y="98" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="9">NBA Draft 1980–Today</text>
           </svg>`;
       case "hexclimb":
         return `
@@ -262,7 +268,7 @@
             <text x="40" y="42" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="10">1,000 Monte Carlo Sims</text>
             <text x="376" y="114" text-anchor="end" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5">P25 · P50 · P75</text>
           </svg>`;
-      default:
+      case "calcar":
         return `
           <svg viewBox="0 0 420 140" fill="none" aria-hidden="true">
             <rect x="28" y="42" width="166" height="68" rx="12" stroke="var(--border)" fill="var(--bg-soft)"/>
@@ -275,6 +281,19 @@
             <text x="319" y="70" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">R² 0.9352</text>
             <text x="319" y="88" text-anchor="middle" fill="var(--amber)" font-family="var(--font-mono)" font-size="9.5">P2P Calibrated</text>
           </svg>`;
+      default:
+        return `
+          <svg viewBox="0 0 420 140" fill="none" aria-hidden="true">
+            <rect x="34" y="38" width="142" height="72" rx="12" stroke="var(--border-strong)" fill="var(--accent-soft)"/>
+            <text x="105" y="70" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="11" font-weight="600">GitHub Public</text>
+            <text x="105" y="88" text-anchor="middle" fill="var(--accent)" font-family="var(--font-mono)" font-size="9.5">Live Repo Sync</text>
+            <path d="M184 74h52" stroke="var(--emerald)" stroke-width="1.8" stroke-dasharray="4 4"/>
+            <rect x="244" y="38" width="142" height="72" rx="12" stroke="var(--border)" fill="var(--bg-soft)"/>
+            <circle cx="272" cy="74" r="10" stroke="var(--emerald)" stroke-width="1.8"/>
+            <path d="M268 74l3 3 6-6" stroke="var(--emerald)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="330" y="71" text-anchor="middle" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="10.5" font-weight="600">Auto Updated</text>
+            <text x="330" y="87" text-anchor="middle" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="9">Rub3ns1to</text>
+          </svg>`;
     }
   }
 
@@ -283,10 +302,15 @@
     if (!grid) return;
 
     const ui = getUi();
-    const filtered = DATA.projects.filter((project) => {
+    const filtered = getVisibleProjects().filter((project) => {
       if (state.projectFilter === "all") return true;
       return project.categories.includes(state.projectFilter);
     });
+
+    if (!filtered.length) {
+      grid.innerHTML = `<p class="empty-projects">${escapeHtml(ui.emptyProjects)}</p>`;
+      return;
+    }
 
     grid.innerHTML = filtered
       .map((project) => {
@@ -347,32 +371,9 @@
 
   function renderExtraRepos() {
     const wrap = document.getElementById("extra-repos-wrap");
-    const grid = document.getElementById("extra-repos-grid");
-    if (!wrap || !grid) return;
-
-    if (!state.extraRepos.length) {
+    if (wrap) {
       wrap.hidden = true;
-      grid.innerHTML = "";
-      return;
     }
-
-    wrap.hidden = false;
-    grid.innerHTML = state.extraRepos
-      .map(
-        (repo) => `
-        <a href="${escapeHtml(repo.html_url)}" target="_blank" rel="noopener noreferrer" class="card extra-repo-card">
-          <div class="extra-repo-top">
-            <span>${escapeHtml(repo.name)}</span>
-            <span class="mono-tag">★ ${Number(repo.stargazers_count || 0)}</span>
-          </div>
-          <p class="extra-repo-desc">${escapeHtml(repo.description || "GitHub repository")}</p>
-          <div class="extra-repo-meta">
-            <span>${escapeHtml(repo.language || "Code")}</span>
-            <span>↗ GitHub</span>
-          </div>
-        </a>`
-      )
-      .join("");
   }
 
   function renderExperience() {
@@ -559,7 +560,7 @@
   }
 
   function renderModalContent(projectId) {
-    const project = DATA.projects.find((p) => p.id === projectId);
+    const project = getVisibleProjects().find((p) => p.id === projectId);
     if (!project) return;
 
     const ui = getUi();
@@ -731,6 +732,73 @@
     sections.forEach((sec) => navObs.observe(sec));
   }
 
+  function inferRepoCategories(repo) {
+    const text = `${repo.name || ""} ${repo.description || ""} ${(repo.topics || []).join(" ")}`.toLowerCase();
+    const cats = new Set(["fullstack"]);
+    if (/\b(ai|ia|llm|rag|mcp|genai|openai|openrouter|gemini)\b/.test(text)) cats.add("ai");
+    if (/\b(ml|xgboost|lightgbm|sklearn|scikit-learn|montecarlo|monte-carlo|data|analytics)\b/.test(text)) cats.add("ml");
+    if (/\b(docker|nginx|linux|sql|fastapi|postgres|redis|grafana|prometheus)\b/.test(text)) cats.add("systems");
+    return Array.from(cats);
+  }
+
+  function buildAutoProject(repo) {
+    const updatedDate = repo.updated_at ? repo.updated_at.slice(0, 10) : "";
+    const lang = repo.language || "Code";
+    const stars = Number(repo.stargazers_count || 0);
+    const topics = Array.isArray(repo.topics) ? repo.topics : [];
+    const stack = Array.from(new Set([lang, ...topics].filter(Boolean))).slice(0, 6);
+    const desc = repo.description || "";
+
+    return {
+      id: `gh-${repo.name.toLowerCase()}`,
+      isAuto: true,
+      title: repo.name,
+      subtitle: {
+        es: DATA.ui.es.autoProjectSubtitle,
+        en: DATA.ui.en.autoProjectSubtitle
+      },
+      summary: {
+        es: desc || DATA.ui.es.autoProjectSolutionBody,
+        en: desc || DATA.ui.en.autoProjectSolutionBody
+      },
+      repoName: repo.name,
+      repoUrl: repo.html_url,
+      demoUrl: repo.homepage || "",
+      status: "complete",
+      statusLabel: {
+        es: DATA.ui.es.autoProjectStatus,
+        en: DATA.ui.en.autoProjectStatus
+      },
+      categories: inferRepoCategories(repo),
+      metrics: [
+        { es: lang, en: lang },
+        { es: `★ ${stars}`, en: `★ ${stars}` },
+        ...(updatedDate ? [{ es: `${DATA.ui.es.autoProjectUpdated}: ${updatedDate}`, en: `${DATA.ui.en.autoProjectUpdated}: ${updatedDate}` }] : [])
+      ],
+      stack,
+      challenge: {
+        es: desc || DATA.ui.es.autoProjectSolutionBody,
+        en: desc || DATA.ui.en.autoProjectSolutionBody
+      },
+      solution: {
+        es: DATA.ui.es.autoProjectSolutionBody,
+        en: DATA.ui.en.autoProjectSolutionBody
+      },
+      highlightsList: {
+        es: [
+          `${DATA.ui.es.autoProjectLanguage}: ${lang}`,
+          `${DATA.ui.es.autoProjectStars}: ${stars}`,
+          ...(updatedDate ? [`${DATA.ui.es.autoProjectUpdated}: ${updatedDate}`] : [])
+        ],
+        en: [
+          `${DATA.ui.en.autoProjectLanguage}: ${lang}`,
+          `${DATA.ui.en.autoProjectStars}: ${stars}`,
+          ...(updatedDate ? [`${DATA.ui.en.autoProjectUpdated}: ${updatedDate}`] : [])
+        ]
+      }
+    };
+  }
+
   async function syncGithubRepos() {
     if (!window.fetch || !window.AbortController) return;
 
@@ -748,23 +816,49 @@
       const repos = await res.json();
       if (!Array.isArray(repos)) return;
 
-      const featuredNames = new Set(DATA.projects.map((p) => p.repoName.toLowerCase()));
-      const portfolioRepoName = `${DATA.profile.githubUsername.toLowerCase()}.github.io`;
-      const extra = [];
+      const excluded = new Set(
+        (DATA.excludedRepos || []).map((name) => String(name).toLowerCase())
+      );
+      excluded.add(`${DATA.profile.githubUsername.toLowerCase()}.github.io`);
 
+      const publicMap = new Map();
       repos.forEach((repo) => {
-        if (!repo || !repo.name) return;
+        if (!repo || !repo.name || repo.private || repo.fork) return;
         const lower = repo.name.toLowerCase();
-        if (featuredNames.has(lower)) {
-          state.githubStars[lower] = Number(repo.stargazers_count || 0);
-        } else if (!repo.fork && lower !== portfolioRepoName) {
-          extra.push(repo);
+        if (excluded.has(lower)) return;
+        publicMap.set(lower, repo);
+        state.githubStars[lower] = Number(repo.stargazers_count || 0);
+      });
+
+      const matchedCurated = [];
+      const seen = new Set();
+
+      DATA.projects.forEach((project) => {
+        const lower = project.repoName.toLowerCase();
+        const liveRepo = publicMap.get(lower);
+        if (!liveRepo) return;
+        seen.add(lower);
+        matchedCurated.push({
+          ...project,
+          demoUrl: project.demoUrl || liveRepo.homepage || ""
+        });
+      });
+
+      const autoDiscovered = [];
+      publicMap.forEach((repo, lower) => {
+        if (!seen.has(lower)) {
+          autoDiscovered.push(buildAutoProject(repo));
         }
       });
 
-      state.extraRepos = extra.slice(0, 6);
+      state.syncedProjects = [...matchedCurated, ...autoDiscovered];
+      renderHero();
       renderProjects();
       renderExtraRepos();
+
+      if (state.activeProjectId) {
+        renderModalContent(state.activeProjectId);
+      }
     } catch (e) {
       clearTimeout(timer);
     }

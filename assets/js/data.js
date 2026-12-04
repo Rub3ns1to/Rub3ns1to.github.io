@@ -85,9 +85,12 @@ window.PORTFOLIO_DATA = {
       { key: "focus", value: { es: "IA & Big Data (base ASIR)", en: "AI & Big Data (ASIR base)" } },
       { key: "location", value: { es: "Madrid, ES", en: "Madrid, ES" } },
       { key: "stack", value: { es: "Python · ML · LLMs · SQL · Docker", en: "Python · ML · LLMs · SQL · Docker" } },
-      { key: "projects", value: { es: "4 proyectos en GitHub", en: "4 projects on GitHub" } }
+      { key: "projects", value: { es: "4 proyectos públicos", en: "4 public projects" } }
     ]
   },
+
+  // Repositorios públicos excluidos manualmente del portfolio aunque sigan visibles en GitHub
+  excludedRepos: ["technova-genai-hub"],
 
   projects: [
     {
@@ -267,63 +270,60 @@ window.PORTFOLIO_DATA = {
       }
     },
     {
-      id: "technova",
-      title: "TechNova Enterprise GenAI Hub",
+      id: "better-73-9",
+      title: "Better than 73-9",
       subtitle: {
-        es: "Plataforma Corporativa de IA Generativa, RAG, MCP y Observabilidad",
-        en: "Enterprise GenAI Platform with RAG, MCP & Full Observability"
+        es: "Juego Web de Draft Histórico NBA con ML y Montecarlo",
+        en: "Historical NBA Draft Web Game with ML & Monte Carlo"
       },
       summary: {
-        es: "Plataforma corporativa que centraliza agentes de RRHH (RAG en Qdrant) y Help-Desk (servidor MCP con SQLite y RBAC) detrás de un Gateway FastAPI con Guardrail PII y trazas end-to-end.",
-        en: "Corporate GenAI platform centralizing HR (Qdrant RAG) and IT Help-Desk (FastMCP + SQLite + RBAC) agents behind a FastAPI Gateway with deterministic PII guardrails and full observability."
+        es: "Juego web donde drafteas un quinteto titular histórico NBA por franquicia y década (1980–hoy) para superar el récord 73-9 de los Warriors, con modelos de estilo/encaje ML, simulación Montecarlo y crónicas en prensa retro.",
+        en: "Web game where you draft an all-time NBA starting five by franchise and decade (1980–present) to beat the 73-9 Warriors record, powered by ML style/fit models, Monte Carlo simulation, and retro newspaper recaps."
       },
-      repoName: "technova-genai-hub",
-      repoUrl: "https://github.com/Rub3ns1to/technova-genai-hub",
+      repoName: "Better-73-9",
+      repoUrl: "https://github.com/Rub3ns1to/Better-73-9",
       demoUrl: "",
       status: "wip",
       statusLabel: {
-        es: "En desarrollo · Prototipo",
-        en: "In development · Prototype"
+        es: "En desarrollo · Fase 0",
+        en: "In development · Phase 0"
       },
-      categories: ["ai", "systems"],
+      categories: ["ml", "ai", "fullstack"],
       metrics: [
-        { es: "RAG Qdrant + FastEmbed", en: "Qdrant + FastEmbed RAG" },
-        { es: "Servidor MCP + RBAC", en: "MCP Server + RBAC" },
-        { es: "Guardrail PII Regex", en: "Regex PII Guardrail" },
-        { es: "Langfuse + Grafana", en: "Langfuse + Grafana" }
+        { es: "Draft NBA 1980–hoy", en: "NBA Draft 1980–present" },
+        { es: "5.000 sims Montecarlo", en: "5,000 Monte Carlo sims" },
+        { es: "GMM + Gradient Boosting", en: "GMM + Gradient Boosting" },
+        { es: "Crónica retro + OpenRouter", en: "Retro Press + OpenRouter" }
       ],
       stack: [
+        "Python",
         "FastAPI",
-        "Qdrant",
-        "FastMCP",
-        "SQLite",
-        "PostgreSQL 16",
-        "Langfuse",
-        "Prometheus",
-        "Grafana",
-        "Nginx",
-        "Docker Compose"
+        "scikit-learn",
+        "GaussianMixture",
+        "Gradient Boosting",
+        "HTML / CSS / JS",
+        "OpenRouter",
+        "Docker",
+        "pytest"
       ],
       challenge: {
-        es: "Unificar en un entorno reproducible el perfil de Sistemas (ASIR) y el de IA Generativa resolviendo problemas reales de empresa: fuga de datos personales, control de permisos y auditoría de costes y latencias.",
-        en: "Bridging Systems Administration (ASIR) and Generative AI in one reproducible stack while addressing real enterprise concerns: PII leakage, role-based access control, and latency/cost auditing."
+        es: "Diseñar un reto táctico de baloncesto sin comodines de re-giro que combine datos históricos reales por etapa en cada franquicia con predicción de química de equipo y narrativa generativa.",
+        en: "Building a no-reroll tactical NBA draft challenge that combines franchise-and-decade historical stats with ML team-fit prediction and generative sports journalism."
       },
       solution: {
-        es: "Reverse proxy Nginx hacia un Gateway FastAPI que aplica control RBAC simulado (Empleado / Admin ASIR), anonimiza DNI, NIE, emails y teléfonos antes de llamar a OpenRouter, consulta Qdrant para citas obligatorias de normativa interna y ejecuta herramientas IT vía FastMCP.",
-        en: "Nginx reverse proxy feeding a FastAPI Gateway with simulated RBAC (Employee / ASIR Admin), deterministic masking of IDs, emails, and phones prior to OpenRouter calls, Qdrant retrieval with mandatory policy citations, and IT ticket tooling over Streamable HTTP MCP."
+        es: "Ruleta de 2 fases (franquicia × década) para armar un quinteto titular sin banquillo, modelos GaussianMixture + Gradient Boosting entrenados sobre rotaciones reales (explicaciones por ablación), 5.000 simulaciones de temporada + 10.000 de Finales y crónicas en The Courtside Chronicle con OpenRouter y fallback local.",
+        en: "Two-stage roulette (franchise × decade) to draft a 5-starter lineup, GaussianMixture + Gradient Boosting models trained on real team rotations with ablation explanations, 5,000 regular-season + 10,000 Finals Monte Carlo sims, and The Courtside Chronicle recaps via OpenRouter or local fallback templates."
       },
       highlightsList: {
         es: [
-          "Estado actual: prototipo en desarrollo con la arquitectura base operativa y pendiente de futuras iteraciones.",
-          "Model Adapter desacoplado para alternar modelos LLM en caliente desde la UI (rol Admin ASIR).",
-          "Trazas y spans detallados en Langfuse v2 respaldado por PostgreSQL 16.",
-          "Métricas /metrics raspadas por Prometheus y dashboard auto-aprovisionado en Grafana 11."
+          "Estado actual: Fase 0 completada (esqueleto FastAPI, landing bilingüe ES/EN, tests y Docker) y pipeline de datos/ML en marcha.",
+          "Unidad drafteable jugador × franquicia × década desde 1979-80 sin promediar etapas de otros equipos.",
+          "Modo Pesadilla desbloqueable contra los Warriors 2016-17 y descarga de portada retro en PNG."
         ],
         en: [
-          "Current stage: prototype in development with core architecture operational and pending future iterations.",
-          "Decoupled Model Adapter allowing admins to switch LLM models dynamically from the UI.",
-          "Detailed request traces and spans in Langfuse v2 backed by PostgreSQL 16.",
-          "Prometheus scraping on /metrics with auto-provisioned Grafana 11 observability dashboards."
+          "Current stage: Phase 0 completed (FastAPI skeleton, ES/EN landing, pytest, Docker) with data/ML pipeline in progress.",
+          "Draftable unit by player × franchise × decade since 1979-80 using real team-era averages.",
+          "Unlockable Nightmare Mode vs. the 2016-17 Warriors and downloadable retro newspaper PNG."
         ]
       }
     }
@@ -517,6 +517,15 @@ window.PORTFOLIO_DATA = {
       btnDetails: "Ver detalles",
       btnCode: "Código en GitHub",
       btnDemo: "Demo en vivo",
+      autoProjectSubtitle: "Repositorio público en GitHub",
+      autoProjectStatus: "Público en GitHub",
+      autoProjectChallenge: "Descripción del proyecto",
+      autoProjectSolution: "Sincronización automática",
+      autoProjectSolutionBody: "Este proyecto aparece automáticamente al estar publicado en GitHub para mantener el portfolio siempre al día.",
+      autoProjectLanguage: "Lenguaje principal",
+      autoProjectUpdated: "Actualizado",
+      autoProjectStars: "Estrellas",
+      emptyProjects: "No hay proyectos públicos en esta categoría todavía.",
       extraReposTitle: "Más repositorios en GitHub",
       extraReposSubtitle: "Sincronizados automáticamente desde github.com/Rub3ns1to",
       bgEyebrow: "Trayectoria",
@@ -580,6 +589,15 @@ window.PORTFOLIO_DATA = {
       btnDetails: "View details",
       btnCode: "GitHub Repo",
       btnDemo: "Live Demo",
+      autoProjectSubtitle: "Public GitHub repository",
+      autoProjectStatus: "Public on GitHub",
+      autoProjectChallenge: "Project overview",
+      autoProjectSolution: "Automatic sync",
+      autoProjectSolutionBody: "This project is synced directly from public GitHub repositories so the portfolio stays up to date automatically.",
+      autoProjectLanguage: "Primary language",
+      autoProjectUpdated: "Updated",
+      autoProjectStars: "Stars",
+      emptyProjects: "No public projects match this filter yet.",
       extraReposTitle: "More repositories on GitHub",
       extraReposSubtitle: "Automatically synced from github.com/Rub3ns1to",
       bgEyebrow: "Background",

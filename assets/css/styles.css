@@ -712,6 +712,16 @@ button {
   gap: 22px;
 }
 
+.empty-projects {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
 .project-card {
   display: flex;
   flex-direction: column;
