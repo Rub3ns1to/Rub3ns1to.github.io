@@ -379,58 +379,78 @@
     const list = document.getElementById("experience-list");
     if (!list) return;
 
-    const filtered = DATA.experience.filter((item) => {
-      if (state.expFilter === "tech") return item.tech;
-      return true;
-    });
+    const ui = getUi();
+    const techItems = DATA.experience.filter((item) => item.tech);
+    const otherItems = state.expFilter === "tech" ? [] : DATA.experience.filter((item) => !item.tech);
 
-    list.innerHTML = filtered
-      .map(
-        (item) => `
-        <article class="card exp-card ${item.tech ? "exp-card--featured" : ""}">
-          <div class="exp-head">
-            <div>
-              <div class="exp-company-row">
-                <h3 class="exp-company">${escapeHtml(item.company)}</h3>
-                ${
-                  item.badge
-                    ? `<span class="status-badge status-badge--complete">${escapeHtml(t(item.badge))}</span>`
-                    : ""
-                }
-              </div>
-              <p class="exp-role">${escapeHtml(t(item.role))}</p>
+    const blocks = techItems.map(
+      (item) => `
+      <article class="card exp-card exp-card-compact exp-card--featured">
+        <div class="exp-head">
+          <div>
+            <div class="exp-company-row">
+              <h4 class="exp-company">${escapeHtml(item.company)}</h4>
+              ${
+                item.badge
+                  ? `<span class="status-badge status-badge--complete">${escapeHtml(t(item.badge))}</span>`
+                  : ""
+              }
             </div>
-            <span class="exp-period">${escapeHtml(t(item.period))}</span>
+            <p class="exp-role">${escapeHtml(t(item.role))}</p>
           </div>
+          <span class="exp-period">${escapeHtml(t(item.period))}</span>
+        </div>
 
-          <p class="exp-desc">${escapeHtml(t(item.description))}</p>
+        <p class="exp-desc">${escapeHtml(t(item.description))}</p>
 
-          ${
-            item.bullets
-              ? `<ul class="exp-bullets">
-                  ${t(item.bullets).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
-                </ul>`
-              : ""
-          }
+        ${
+          item.bullets
+            ? `<ul class="exp-bullets">
+                ${t(item.bullets).map((b) => `<li>${escapeHtml(b)}</li>`).join("")}
+              </ul>`
+            : ""
+        }
 
-          <div class="stack-row">
-            ${item.tags.map((tag) => `<span class="tech-tag">${escapeHtml(tag)}</span>`).join("")}
-          </div>
-        </article>`
-      )
-      .join("");
+        <div class="stack-row">
+          ${item.tags.map((tag) => `<span class="tech-tag">${escapeHtml(tag)}</span>`).join("")}
+        </div>
+      </article>`
+    );
+
+    if (otherItems.length) {
+      blocks.push(`
+        <article class="card exp-other-card">
+          <h4 class="exp-other-heading">${escapeHtml(ui.bgOtherExpLabel)}</h4>
+          <ul class="exp-other-list">
+            ${otherItems
+              .map(
+                (item) => `
+                <li class="exp-other-row">
+                  <div class="exp-other-top">
+                    <span class="exp-other-company">${escapeHtml(item.company)} · <span class="exp-other-role">${escapeHtml(t(item.role))}</span></span>
+                    <span class="exp-other-period">${escapeHtml(t(item.period))}</span>
+                  </div>
+                  <p class="exp-other-desc">${escapeHtml(t(item.description))}</p>
+                </li>`
+              )
+              .join("")}
+          </ul>
+        </article>
+      `);
+    }
+
+    list.innerHTML = blocks.join("");
   }
 
   function renderEducation() {
     const list = document.getElementById("education-list");
     const langList = document.getElementById("languages-list");
-    const extrasList = document.getElementById("extras-list");
 
     if (list) {
       list.innerHTML = DATA.education
         .map(
           (edu) => `
-          <article class="card edu-card ${edu.current ? "edu-card--current" : ""}">
+          <article class="card edu-card edu-card-compact ${edu.current ? "edu-card--current" : ""}">
             <div class="edu-top">
               <span class="exp-period">${escapeHtml(t(edu.period))}</span>
               ${
@@ -439,7 +459,7 @@
                   : ""
               }
             </div>
-            <h3 class="edu-title">${escapeHtml(t(edu.title))}</h3>
+            <h4 class="edu-title">${escapeHtml(t(edu.title))}</h4>
             <p class="edu-inst">${escapeHtml(t(edu.institution))}</p>
             <p class="edu-focus">${escapeHtml(t(edu.focus))}</p>
           </article>`
@@ -456,12 +476,6 @@
             <span class="info-level">${escapeHtml(t(lang.level))}</span>
           </li>`
         )
-        .join("");
-    }
-
-    if (extrasList) {
-      extrasList.innerHTML = DATA.profile.extras
-        .map((extra) => `<li><span>${escapeHtml(t(extra))}</span></li>`)
         .join("");
     }
   }

@@ -21,37 +21,28 @@ window.PORTFOLIO_DATA = {
     // Opcional: añade "assets/cv/CV-Ruben-Garcia-Nunez.pdf" para activar el botón de descarga del CV.
     cvPdfPath: "",
     availability: {
-      es: "Disponible para proyectos y oportunidades en Datos, IA & Sistemas",
-      en: "Open to Data, AI & Systems engineering opportunities"
+      es: "Disponible para proyectos y oportunidades en IA, Big Data y Datos",
+      en: "Open to AI, Big Data & Data engineering opportunities"
     },
     role: {
-      es: "Técnico de Bases de Datos y Sistemas · Estudiante de IA y Big Data",
-      en: "Database & Systems Technician · AI & Big Data Student"
+      es: "Inteligencia Artificial y Big Data · Bases de Datos y Sistemas",
+      en: "Artificial Intelligence & Big Data · Databases & Systems"
     },
     tagline: {
-      es: "Combino administración de sistemas (ASIR) y gestión de bases de datos con Inteligencia Artificial aplicada, Machine Learning y arquitecturas listas para producción.",
-      en: "Combining Systems Administration (ASIR) and database engineering with applied Artificial Intelligence, Machine Learning, and production-ready architectures."
+      es: "Desarrollo proyectos de Inteligencia Artificial, Machine Learning y Big Data, apoyándome en mi base en bases de datos y sistemas (ASIR) para llevarlos a producción.",
+      en: "I build Artificial Intelligence, Machine Learning, and Big Data projects, backed by my database and systems (ASIR) foundation to ship them to production."
     },
     about: {
       es: [
-        "Persona curiosa, proactiva y resolutiva, con facilidad para adaptarme y trabajar en equipo. Me apasiona la gestión de bases de datos y el diseño de sistemas fiables que conectan la infraestructura con el análisis inteligente de datos.",
-        "Tras completar el CFGS en Administración de Sistemas Informáticos en Red (ASIR) y trabajar desplegando soluciones Odoo y administrando bases de datos en ITIC360, actualmente curso el Máster de FP en Inteligencia Artificial y Big Data en la Cámara de Comercio de Madrid."
+        "Soy una persona curiosa, proactiva y resolutiva, con facilidad para adaptarme y trabajar en equipo. Me apasionan la Inteligencia Artificial, el análisis de datos y la gestión de bases de datos, buscando siempre diseñar soluciones fiables que conecten los datos con aplicaciones reales.",
+        "Actualmente curso el Máster de FP en Inteligencia Artificial y Big Data en la Cámara de Comercio de Madrid, ampliando la base técnica que adquirí en el CFGS de ASIR y en mi experiencia desplegando soluciones Odoo y administrando bases de datos en ITIC360."
       ],
       en: [
-        "Curious, proactive, and solution-oriented technologist with strong adaptability and teamwork skills. I am passionate about database management and designing reliable systems that bridge infrastructure with intelligent data workflows.",
-        "After completing my Higher Technician degree in Network Computer Systems Administration (ASIR) and working on Odoo deployments and database administration at ITIC360, I am currently pursuing a Master's specialization in Artificial Intelligence & Big Data at the Madrid Chamber of Commerce."
+        "I'm a curious, proactive, and solution-oriented person who adapts easily and enjoys working in a team. I'm passionate about Artificial Intelligence, data analysis, and database management, always aiming to design reliable solutions that turn data into real applications.",
+        "I'm currently pursuing a Vocational Master's in Artificial Intelligence & Big Data at the Madrid Chamber of Commerce, expanding the technical foundation I built in Systems Administration (ASIR) and my experience deploying Odoo solutions and administering databases at ITIC360."
       ]
     },
     highlights: [
-      {
-        id: "data",
-        icon: "database",
-        title: { es: "Datos & Bases de Datos", en: "Data & Databases" },
-        desc: {
-          es: "Diseño, administración y modelado en PostgreSQL, MySQL, MariaDB, SQLite (WAL), MongoDB y bases vectoriales como Qdrant.",
-          en: "Design, administration, and modeling across PostgreSQL, MySQL, MariaDB, SQLite (WAL), MongoDB, and vector stores like Qdrant."
-        }
-      },
       {
         id: "ai",
         icon: "sparkles",
@@ -62,12 +53,21 @@ window.PORTFOLIO_DATA = {
         }
       },
       {
+        id: "data",
+        icon: "database",
+        title: { es: "Datos & Bases de Datos", en: "Data & Databases" },
+        desc: {
+          es: "Diseño, administración y modelado en PostgreSQL, MySQL, MariaDB, SQLite (WAL), MongoDB y bases vectoriales como Qdrant.",
+          en: "Design, administration, and modeling across PostgreSQL, MySQL, MariaDB, SQLite (WAL), MongoDB, and vector stores like Qdrant."
+        }
+      },
+      {
         id: "systems",
         icon: "server",
         title: { es: "Sistemas & Despliegue", en: "Systems & Production" },
         desc: {
-          es: "Linux, Windows Server, redes TCP/IP, Docker Compose, Nginx, observabilidad con Prometheus/Grafana y CI/CD con GitHub Actions.",
-          en: "Linux, Windows Server, TCP/IP networking, Docker Compose, Nginx, Prometheus/Grafana observability, and GitHub Actions CI/CD."
+          es: "Base ASIR en Linux, Windows Server, redes TCP/IP, Docker Compose, Nginx y CI/CD con GitHub Actions para llevar proyectos a producción.",
+          en: "ASIR foundation in Linux, Windows Server, TCP/IP networking, Docker Compose, Nginx, and GitHub Actions CI/CD to ship projects to production."
         }
       }
     ],
@@ -81,15 +81,11 @@ window.PORTFOLIO_DATA = {
         level: { es: "Certificado nivel B2", en: "Certified B2 Level" }
       }
     ],
-    extras: [
-      { es: "Carnet de conducir B", en: "Driving license B" },
-      { es: "Vehículo propio", en: "Own vehicle" }
-    ],
     terminalStats: [
-      { key: "focus", value: { es: "IA + Big Data + ASIR", en: "AI + Big Data + ASIR" } },
+      { key: "focus", value: { es: "IA & Big Data (base ASIR)", en: "AI & Big Data (ASIR base)" } },
       { key: "location", value: { es: "Madrid, ES", en: "Madrid, ES" } },
-      { key: "stack", value: { es: "Python · SQL · FastAPI · Docker", en: "Python · SQL · FastAPI · Docker" } },
-      { key: "projects", value: { es: "4 proyectos end-to-end", en: "4 end-to-end projects" } }
+      { key: "stack", value: { es: "Python · ML · LLMs · SQL · Docker", en: "Python · ML · LLMs · SQL · Docker" } },
+      { key: "projects", value: { es: "4 proyectos en GitHub", en: "4 projects on GitHub" } }
     ]
   },
 
@@ -455,43 +451,26 @@ window.PORTFOLIO_DATA = {
         en: "IES Villablanca · Madrid"
       },
       focus: {
-        es: "Administración de sistemas Linux/Windows, bases de datos SQL/NoSQL, redes TCP/IP, virtualización y servicios en red.",
-        en: "Linux/Windows systems administration, SQL/NoSQL databases, TCP/IP networking, virtualization, and network services."
-      }
-    },
-    {
-      id: "bachillerato",
-      period: { es: "2019 – 2022", en: "2019 – 2022" },
-      current: false,
-      title: {
-        es: "Bachillerato",
-        en: "High School Diploma (Bachillerato)"
-      },
-      institution: {
-        es: "Educación Secundaria Postobligatoria",
-        en: "Upper Secondary Education"
-      },
-      focus: {
-        es: "Base científico-tecnológica previa a la especialización en sistemas e IA.",
-        en: "Science and technology foundation prior to systems and AI specialization."
+        es: "Base técnica en sistemas Linux/Windows, bases de datos SQL/NoSQL, redes TCP/IP y servicios en red.",
+        en: "Technical foundation in Linux/Windows systems, SQL/NoSQL databases, TCP/IP networking, and network services."
       }
     }
   ],
 
   skills: [
     {
+      id: "ai-dev",
+      icon: "sparkles",
+      title: { es: "Programación, IA & Machine Learning", en: "Programming, AI & Machine Learning" },
+      subtitle: { es: "ML tabular, LLMs y desarrollo backend", en: "Tabular ML, LLMs & Backend Dev" },
+      items: ["Python", "FastAPI", "XGBoost", "LightGBM", "scikit-learn", "NumPy", "LLMs / Function Calling", "RAG & MCP", "Odoo", "HTML / CSS / JS / PHP"]
+    },
+    {
       id: "databases",
       icon: "database",
       title: { es: "Bases de Datos & Big Data", en: "Databases & Big Data" },
       subtitle: { es: "Relacionales, NoSQL y vectoriales", en: "Relational, NoSQL & Vector Stores" },
       items: ["PostgreSQL", "MySQL", "MariaDB", "SQL", "SQLite (WAL)", "MongoDB", "Qdrant", "JSON & ETL"]
-    },
-    {
-      id: "ai-dev",
-      icon: "code",
-      title: { es: "Programación, IA & ERP", en: "Programming, AI & ERP" },
-      subtitle: { es: "ML tabular, LLMs y desarrollo backend", en: "Tabular ML, LLMs & Backend Dev" },
-      items: ["Python", "FastAPI", "XGBoost", "LightGBM", "scikit-learn", "NumPy", "LLMs / Function Calling", "RAG & MCP", "Odoo", "HTML / CSS / JS / PHP"]
     },
     {
       id: "systems-cloud",
@@ -513,11 +492,10 @@ window.PORTFOLIO_DATA = {
     es: {
       pageTitle: "Rubén García Núñez · Portfolio — IA, Big Data & Sistemas",
       skipLink: "Saltar al contenido principal",
-      navAbout: "Sobre mí",
       navProjects: "Proyectos",
-      navExperience: "Experiencia",
-      navEducation: "Formación",
+      navAbout: "Sobre mí",
       navSkills: "Habilidades",
+      navBackground: "Trayectoria",
       navContact: "Contacto",
       ctaProjects: "Ver proyectos",
       ctaContact: "Contactar",
@@ -527,8 +505,8 @@ window.PORTFOLIO_DATA = {
       themeToDark: "Cambiar a modo oscuro",
       menuOpen: "Abrir menú",
       menuClose: "Cerrar menú",
-      aboutEyebrow: "Perfil profesional",
-      aboutTitle: "Infraestructura sólida al servicio de los datos y la IA",
+      aboutEyebrow: "Sobre mí",
+      aboutTitle: "Inteligencia Artificial y datos llevados a la práctica",
       projectsEyebrow: "Portfolio técnico",
       projectsTitle: "Proyectos destacados",
       projectsLead: "Proyectos en evolución (desde betas funcionales hasta prototipos en desarrollo) que combinan Machine Learning, LLMs, bases de datos y despliegue contenerizado.",
@@ -541,21 +519,21 @@ window.PORTFOLIO_DATA = {
       btnDemo: "Demo en vivo",
       extraReposTitle: "Más repositorios en GitHub",
       extraReposSubtitle: "Sincronizados automáticamente desde github.com/Rub3ns1to",
-      expEyebrow: "Trayectoria",
-      expTitle: "Experiencia laboral",
-      expLead: "Mi base técnica en desarrollo y bases de datos junto a la experiencia previa que refuerza mi trato al cliente, responsabilidad y ritmo de trabajo.",
+      bgEyebrow: "Trayectoria",
+      bgTitle: "Experiencia y formación",
+      bgLead: "Resumen breve de mi experiencia práctica y formación en IA, Big Data y sistemas.",
+      bgExpHeading: "Experiencia",
+      bgOtherExpLabel: "Experiencia previa complementaria",
+      bgEduHeading: "Formación",
       expFilterAll: "Todas",
       expFilterTech: "Solo Tech",
-      eduEyebrow: "Formación académica",
-      eduTitle: "Educación, idiomas y extras",
       languagesTitle: "Idiomas",
-      extrasTitle: "Datos adicionales",
       skillsEyebrow: "Stack técnico",
       skillsTitle: "Habilidades y herramientas",
-      skillsLead: "Competencias construidas entre la administración de sistemas (ASIR), el entorno ERP y la especialización en IA y Big Data.",
+      skillsLead: "Herramientas que utilizo en mis proyectos de IA, Big Data y desarrollo backend, apoyadas en mi base de sistemas (ASIR).",
       contactEyebrow: "Contacto",
       contactTitle: "¿Hablamos sobre un proyecto o incorporación?",
-      contactLead: "Estoy abierto a prácticas, posiciones junior en Datos / IA / Sistemas y colaboraciones técnicas en Madrid o en remoto.",
+      contactLead: "Estoy abierto a prácticas, posiciones junior en IA / Datos / Big Data y colaboraciones técnicas en Madrid o en remoto.",
       contactEmailLabel: "Correo electrónico",
       contactCopyEmail: "Copiar email",
       contactSendEmail: "Enviar correo",
@@ -577,11 +555,10 @@ window.PORTFOLIO_DATA = {
     en: {
       pageTitle: "Rubén García Núñez · Portfolio — AI, Big Data & Systems",
       skipLink: "Skip to main content",
-      navAbout: "About",
       navProjects: "Projects",
-      navExperience: "Experience",
-      navEducation: "Education",
+      navAbout: "About",
       navSkills: "Skills",
+      navBackground: "Background",
       navContact: "Contact",
       ctaProjects: "View projects",
       ctaContact: "Get in touch",
@@ -591,8 +568,8 @@ window.PORTFOLIO_DATA = {
       themeToDark: "Switch to dark mode",
       menuOpen: "Open menu",
       menuClose: "Close menu",
-      aboutEyebrow: "Professional profile",
-      aboutTitle: "Reliable infrastructure powering data and AI systems",
+      aboutEyebrow: "About me",
+      aboutTitle: "Turning Artificial Intelligence and data into working projects",
       projectsEyebrow: "Technical portfolio",
       projectsTitle: "Featured projects",
       projectsLead: "Evolving projects (from working betas to prototypes in development) combining Machine Learning, LLMs, databases, and containerized deployment.",
@@ -605,21 +582,21 @@ window.PORTFOLIO_DATA = {
       btnDemo: "Live Demo",
       extraReposTitle: "More repositories on GitHub",
       extraReposSubtitle: "Automatically synced from github.com/Rub3ns1to",
-      expEyebrow: "Career path",
-      expTitle: "Work experience",
-      expLead: "My technical foundation in software development and databases alongside earlier roles that strengthened client focus, accountability, and operational pace.",
+      bgEyebrow: "Background",
+      bgTitle: "Experience & education",
+      bgLead: "A concise overview of my hands-on experience and education in AI, Big Data, and systems.",
+      bgExpHeading: "Experience",
+      bgOtherExpLabel: "Additional work experience",
+      bgEduHeading: "Education",
       expFilterAll: "All roles",
       expFilterTech: "Tech only",
-      eduEyebrow: "Education",
-      eduTitle: "Academic background, languages & extras",
       languagesTitle: "Languages",
-      extrasTitle: "Additional info",
       skillsEyebrow: "Technical stack",
       skillsTitle: "Skills & tooling",
-      skillsLead: "Capabilities built across Systems Administration (ASIR), ERP engineering, and applied AI & Big Data.",
+      skillsLead: "Tools I use across my AI, Big Data, and backend projects, supported by my Systems Administration (ASIR) background.",
       contactEyebrow: "Contact",
       contactTitle: "Interested in collaborating or hiring?",
-      contactLead: "Open to internships, junior roles in Data / AI / Systems, and technical collaborations in Madrid or remote.",
+      contactLead: "Open to internships, junior roles in AI / Data / Big Data, and technical collaborations in Madrid or remote.",
       contactEmailLabel: "Email address",
       contactCopyEmail: "Copy email",
       contactSendEmail: "Send email",
