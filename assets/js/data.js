@@ -19,7 +19,7 @@ window.PORTFOLIO_DATA = {
     // Opcional: pega aquí tu enlace completo de LinkedIn (ej. "https://www.linkedin.com/in/tu-perfil/")
     linkedinUrl: "",
     // Opcional: añade "assets/cv/CV-Ruben-Garcia-Nunez.pdf" para activar el botón de descarga del CV.
-    cvPdfPath: "",
+    cvPdfPath: "assets/cv/CV-Ruben-Garcia-Nunez.pdf",
     availability: {
       es: "Disponible para proyectos y oportunidades en IA, Big Data y Datos",
       en: "Open to AI, Big Data & Data engineering opportunities"
