@@ -110,8 +110,8 @@ window.PORTFOLIO_DATA = {
       demoUrl: "https://calcasa.onrender.com/",
       status: "live",
       statusLabel: {
-        es: "Demo en vivo",
-        en: "Live demo"
+        es: "Beta · Demo en vivo",
+        en: "Beta · Live demo"
       },
       categories: ["ml", "ai", "fullstack"],
       metrics: [
@@ -141,73 +141,16 @@ window.PORTFOLIO_DATA = {
       },
       highlightsList: {
         es: [
+          "Estado actual: fase Beta funcional desplegada en producción y en evolución continua.",
           "Soporte BYOK ('Usa tu propia API Key') por petición sin almacenar claves en servidor ni localStorage.",
           "Testigos comparables reales anonimizados, explicabilidad por contrafactuales e historial local.",
           "CI automático con ruff + pytest + build/healthcheck Docker y despliegue público en Render."
         ],
         en: [
+          "Current stage: working Beta deployed live in production and under continuous evolution.",
           "Per-request BYOK ('Bring Your Own Key') support without persisting keys on server or localStorage.",
           "Anonymized comparable listings, counterfactual local explainability, and client-side valuation history.",
           "Automated CI with ruff + pytest + Docker build/healthcheck and live deployment on Render."
-        ]
-      }
-    },
-    {
-      id: "technova",
-      title: "TechNova Enterprise GenAI Hub",
-      subtitle: {
-        es: "Plataforma Corporativa de IA Generativa, RAG, MCP y Observabilidad",
-        en: "Enterprise GenAI Platform with RAG, MCP & Full Observability"
-      },
-      summary: {
-        es: "Plataforma corporativa que centraliza agentes de RRHH (RAG en Qdrant) y Help-Desk (servidor MCP con SQLite y RBAC) detrás de un Gateway FastAPI con Guardrail PII y trazas end-to-end.",
-        en: "Corporate GenAI platform centralizing HR (Qdrant RAG) and IT Help-Desk (FastMCP + SQLite + RBAC) agents behind a FastAPI Gateway with deterministic PII guardrails and full observability."
-      },
-      repoName: "technova-genai-hub",
-      repoUrl: "https://github.com/Rub3ns1to/technova-genai-hub",
-      demoUrl: "",
-      status: "complete",
-      statusLabel: {
-        es: "Arquitectura Enterprise",
-        en: "Enterprise Stack"
-      },
-      categories: ["ai", "systems"],
-      metrics: [
-        { es: "RAG Qdrant + FastEmbed", en: "Qdrant + FastEmbed RAG" },
-        { es: "Servidor MCP + RBAC", en: "MCP Server + RBAC" },
-        { es: "Guardrail PII Regex", en: "Regex PII Guardrail" },
-        { es: "Langfuse + Grafana", en: "Langfuse + Grafana" }
-      ],
-      stack: [
-        "FastAPI",
-        "Qdrant",
-        "FastMCP",
-        "SQLite",
-        "PostgreSQL 16",
-        "Langfuse",
-        "Prometheus",
-        "Grafana",
-        "Nginx",
-        "Docker Compose"
-      ],
-      challenge: {
-        es: "Unificar en un entorno reproducible el perfil de Sistemas (ASIR) y el de IA Generativa resolviendo problemas reales de empresa: fuga de datos personales, control de permisos y auditoría de costes y latencias.",
-        en: "Bridging Systems Administration (ASIR) and Generative AI in one reproducible stack while addressing real enterprise concerns: PII leakage, role-based access control, and latency/cost auditing."
-      },
-      solution: {
-        es: "Reverse proxy Nginx hacia un Gateway FastAPI que aplica control RBAC simulado (Empleado / Admin ASIR), anonimiza DNI, NIE, emails y teléfonos antes de llamar a OpenRouter, consulta Qdrant para citas obligatorias de normativa interna y ejecuta herramientas IT vía FastMCP.",
-        en: "Nginx reverse proxy feeding a FastAPI Gateway with simulated RBAC (Employee / ASIR Admin), deterministic masking of IDs, emails, and phones prior to OpenRouter calls, Qdrant retrieval with mandatory policy citations, and IT ticket tooling over Streamable HTTP MCP."
-      },
-      highlightsList: {
-        es: [
-          "Model Adapter desacoplado para alternar modelos LLM en caliente desde la UI (rol Admin ASIR).",
-          "Trazas y spans detallados en Langfuse v2 respaldado por PostgreSQL 16.",
-          "Métricas /metrics raspadas por Prometheus y dashboard auto-aprovisionado en Grafana 11."
-        ],
-        en: [
-          "Decoupled Model Adapter allowing admins to switch LLM models dynamically from the UI.",
-          "Detailed request traces and spans in Langfuse v2 backed by PostgreSQL 16.",
-          "Prometheus scraping on /metrics with auto-provisioned Grafana 11 observability dashboards."
         ]
       }
     },
@@ -227,8 +170,8 @@ window.PORTFOLIO_DATA = {
       demoUrl: "",
       status: "complete",
       statusLabel: {
-        es: "ML + Montecarlo",
-        en: "ML + Monte Carlo"
+        es: "Fase Beta",
+        en: "Beta"
       },
       categories: ["ml", "ai", "fullstack"],
       metrics: [
@@ -258,11 +201,13 @@ window.PORTFOLIO_DATA = {
       },
       highlightsList: {
         es: [
+          "Estado actual: fase Beta funcional en local/Docker y en mejora continua de modelos y métricas.",
           "Cliente asíncrono para Riot Games API con rate limiter (20/s y 100/2m) y caché SQLite en modo WAL.",
           "Pipeline ETL de Data Dragon y recolección de partidas reales para reentrenar los modelos ML.",
           "Modo Demo inmediato precargado con partidas reales para explorar el dashboard sin clave de Riot."
         ],
         en: [
+          "Current stage: working Beta running locally or via Docker under continuous model refinement.",
           "Async Riot Games API client with rate limiter (20/s & 100/2m) and persistent SQLite WAL cache.",
           "Data Dragon ETL pipeline and real match collector for retraining scikit-learn models.",
           "Instant Demo Mode with real preloaded matches to test the full dashboard without a Riot key."
@@ -286,7 +231,7 @@ window.PORTFOLIO_DATA = {
       status: "wip",
       statusLabel: {
         es: "En desarrollo · Fase 2",
-        en: "In progress · Phase 2"
+        en: "In development · Phase 2"
       },
       categories: ["ml", "fullstack"],
       metrics: [
@@ -322,6 +267,67 @@ window.PORTFOLIO_DATA = {
           "Evaluated on a 9,585-vehicle holdout set: R² 0.9352, MAE €1,811.45, and MedAE €1,028.16.",
           "Supports real Spanish Kaggle datasets plus a calibrated 20,000-car synthetic fallback generator.",
           "Upcoming roadmap: TreeSHAP explainability, 3-year depreciation curve, frontend UI, and Docker."
+        ]
+      }
+    },
+    {
+      id: "technova",
+      title: "TechNova Enterprise GenAI Hub",
+      subtitle: {
+        es: "Plataforma Corporativa de IA Generativa, RAG, MCP y Observabilidad",
+        en: "Enterprise GenAI Platform with RAG, MCP & Full Observability"
+      },
+      summary: {
+        es: "Plataforma corporativa que centraliza agentes de RRHH (RAG en Qdrant) y Help-Desk (servidor MCP con SQLite y RBAC) detrás de un Gateway FastAPI con Guardrail PII y trazas end-to-end.",
+        en: "Corporate GenAI platform centralizing HR (Qdrant RAG) and IT Help-Desk (FastMCP + SQLite + RBAC) agents behind a FastAPI Gateway with deterministic PII guardrails and full observability."
+      },
+      repoName: "technova-genai-hub",
+      repoUrl: "https://github.com/Rub3ns1to/technova-genai-hub",
+      demoUrl: "",
+      status: "wip",
+      statusLabel: {
+        es: "En desarrollo · Prototipo",
+        en: "In development · Prototype"
+      },
+      categories: ["ai", "systems"],
+      metrics: [
+        { es: "RAG Qdrant + FastEmbed", en: "Qdrant + FastEmbed RAG" },
+        { es: "Servidor MCP + RBAC", en: "MCP Server + RBAC" },
+        { es: "Guardrail PII Regex", en: "Regex PII Guardrail" },
+        { es: "Langfuse + Grafana", en: "Langfuse + Grafana" }
+      ],
+      stack: [
+        "FastAPI",
+        "Qdrant",
+        "FastMCP",
+        "SQLite",
+        "PostgreSQL 16",
+        "Langfuse",
+        "Prometheus",
+        "Grafana",
+        "Nginx",
+        "Docker Compose"
+      ],
+      challenge: {
+        es: "Unificar en un entorno reproducible el perfil de Sistemas (ASIR) y el de IA Generativa resolviendo problemas reales de empresa: fuga de datos personales, control de permisos y auditoría de costes y latencias.",
+        en: "Bridging Systems Administration (ASIR) and Generative AI in one reproducible stack while addressing real enterprise concerns: PII leakage, role-based access control, and latency/cost auditing."
+      },
+      solution: {
+        es: "Reverse proxy Nginx hacia un Gateway FastAPI que aplica control RBAC simulado (Empleado / Admin ASIR), anonimiza DNI, NIE, emails y teléfonos antes de llamar a OpenRouter, consulta Qdrant para citas obligatorias de normativa interna y ejecuta herramientas IT vía FastMCP.",
+        en: "Nginx reverse proxy feeding a FastAPI Gateway with simulated RBAC (Employee / ASIR Admin), deterministic masking of IDs, emails, and phones prior to OpenRouter calls, Qdrant retrieval with mandatory policy citations, and IT ticket tooling over Streamable HTTP MCP."
+      },
+      highlightsList: {
+        es: [
+          "Estado actual: prototipo en desarrollo con la arquitectura base operativa y pendiente de futuras iteraciones.",
+          "Model Adapter desacoplado para alternar modelos LLM en caliente desde la UI (rol Admin ASIR).",
+          "Trazas y spans detallados en Langfuse v2 respaldado por PostgreSQL 16.",
+          "Métricas /metrics raspadas por Prometheus y dashboard auto-aprovisionado en Grafana 11."
+        ],
+        en: [
+          "Current stage: prototype in development with core architecture operational and pending future iterations.",
+          "Decoupled Model Adapter allowing admins to switch LLM models dynamically from the UI.",
+          "Detailed request traces and spans in Langfuse v2 backed by PostgreSQL 16.",
+          "Prometheus scraping on /metrics with auto-provisioned Grafana 11 observability dashboards."
         ]
       }
     }
@@ -525,7 +531,7 @@ window.PORTFOLIO_DATA = {
       aboutTitle: "Infraestructura sólida al servicio de los datos y la IA",
       projectsEyebrow: "Portfolio técnico",
       projectsTitle: "Proyectos destacados",
-      projectsLead: "Sistemas end-to-end que combinan modelos de Machine Learning, LLMs con guardrails, bases de datos y despliegue contenerizado.",
+      projectsLead: "Proyectos en evolución (desde betas funcionales hasta prototipos en desarrollo) que combinan Machine Learning, LLMs, bases de datos y despliegue contenerizado.",
       filterAll: "Todos",
       filterAi: "IA & GenAI",
       filterMl: "Machine Learning",
@@ -589,7 +595,7 @@ window.PORTFOLIO_DATA = {
       aboutTitle: "Reliable infrastructure powering data and AI systems",
       projectsEyebrow: "Technical portfolio",
       projectsTitle: "Featured projects",
-      projectsLead: "End-to-end applications bridging Machine Learning models, guardrail-protected LLMs, databases, and containerized deployment.",
+      projectsLead: "Evolving projects (from working betas to prototypes in development) combining Machine Learning, LLMs, databases, and containerized deployment.",
       filterAll: "All",
       filterAi: "AI & GenAI",
       filterMl: "Machine Learning",
