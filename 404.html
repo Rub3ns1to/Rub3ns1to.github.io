@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 · Rubén García Núñez</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("portfolio_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <main class="not-found-page">
+    <div class="card not-found-card">
+      <span class="mono-tag">HTTP 404</span>
+      <h1>Página no encontrada</h1>
+      <p>La ruta solicitada no existe o ha cambiado de ubicación en este portfolio.</p>
+      <a href="/" class="btn btn-primary">Volver al portfolio</a>
+    </div>
+  </main>
+</body>
+</html>
